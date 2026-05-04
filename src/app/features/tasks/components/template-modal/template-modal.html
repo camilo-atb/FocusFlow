@@ -1,0 +1,29 @@
+<div class="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
+
+  <div class="bg-white rounded-2xl p-6 w-full max-w-md shadow-xl">
+
+    <div class="flex justify-between items-center mb-4">
+      <h2 class="text-lg font-semibold">Choose a template</h2>
+      <button (click)="onClose()">✕</button>
+    </div>
+
+    <div class="space-y-3">
+
+      @for (template of templates; track template.title) {
+        <button (click)="onSelect(template)" class="w-full text-left p-4 rounded-xl border hover:bg-slate-50 transition">
+
+          <div class="font-medium">{{ template.title }}</div>
+
+          <div class="text-sm text-slate-500 flex gap-3 mt-1">
+            <span>{{ template.energy }}</span>
+            <span>{{ template.time }}m</span>
+          </div>
+
+        </button>
+      }
+
+    </div>
+
+  </div>
+
+</div>

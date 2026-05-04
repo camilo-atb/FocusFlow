@@ -1,0 +1,47 @@
+/* Smooth transition for the check button and title when toggling completed state */
+.task-card {
+	transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease, background-color 180ms ease;
+}
+
+.task-card:hover {
+	transform: translateY(-1px);
+}
+
+.task-item-check {
+	transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 160ms ease;
+}
+
+.task-item-title {
+	transition: color 180ms ease, text-decoration-color 180ms ease, opacity 180ms ease;
+}
+
+.task-item-check:active {
+	transform: scale(0.96);
+}
+
+.task-focus-btn {
+	background: rgba(59, 130, 246, 0.08);
+	color: var(--color-primary);
+	border: 1px solid rgba(59, 130, 246, 0.12);
+	box-shadow: 0 8px 18px rgba(59, 130, 246, 0.06);
+}
+
+.task-focus-btn:hover {
+	background: rgba(59, 130, 246, 0.12);
+	transform: translateY(-1px);
+}
+
+.task-focus-btn:active {
+	transform: translateY(0) scale(0.98);
+}
+
+.task-focus-btn-disabled {
+	opacity: 0.45;
+	box-shadow: none;
+}
+
+.task-focus-btn-disabled:hover {
+	background: rgba(59, 130, 246, 0.08);
+	transform: none;
+}
+

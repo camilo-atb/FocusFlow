@@ -1,0 +1,53 @@
+<div class="task-card group flex items-center justify-between bg-white p-4 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-all">
+  <div class="flex items-center gap-4 min-w-0">
+    <button
+      (click)="toggle.emit(task().id)"
+      class="w-6 h-6 shrink-0 rounded-full flex items-center justify-center transition-colors task-item-check"
+      [class.border-2]="!task().completed"
+      [class.border-slate-200]="!task().completed"
+      [class.bg-primary]="task().completed"
+      [class.border-primary]="task().completed"
+    >
+      @if (task().completed) {
+        <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1; color: white">check</span>
+      }
+
+      @if (!task().completed) {
+        <span class="material-symbols-outlined text-[16px] text-white invisible">check</span>
+      }
+    </button>
+    <div class="min-w-0">
+        <h4 class="font-body-lg text-body-lg font-medium task-item-title truncate" [class.line-through]="task().completed" [class.text-slate-400]="task().completed">{{ task().title }}</h4>
+        <div class="flex flex-wrap items-center gap-2 mt-1">
+          @switch(task().energy) {
+            @case('LOW') {
+              <span class="bg-tertiary-fixed text-on-tertiary-fixed text-[10px] px-2 py-0.5 font-bold rounded-full">GREEN • LOW</span>
+            }
+            @case('MED') {
+              <span class="bg-warning-fixed text-on-warning-fixed text-[10px] px-2 py-0.5 font-bold rounded-full">YELLOW • MED</span>
+            }
+            @case('HIGH') {
+              <span class="bg-secondary-fixed text-on-secondary-fixed text-[10px] px-2 py-0.5 font-bold rounded-full">BLUE • HIGH</span>
+            }
+          }
+          <span class="flex items-center gap-1 font-label-sm text-label-sm text-slate-400">
+            <span class="material-symbols-outlined text-[14px]">schedule</span>
+            {{ task().time }}m
+          </span>
+        </div>
+    </div>
+  </div>
+  <div class="flex items-center gap-2 shrink-0">
+    <button (click)="delete.emit(task().id)" class="cursor-pointer opacity-0 group-hover:opacity-100 p-2 text-slate-300 hover:text-error transition-all">
+      <span class="material-symbols-outlined">delete</span>
+    </button>
+    <button
+      (click)="focus.emit(task().id)"
+      class="task-focus-btn cursor-pointer inline-flex items-center gap-2 px-3 py-2 rounded-full font-semibold text-sm transition-all"
+      [class.task-focus-btn-disabled]="task().completed"
+      [attr.aria-disabled]="task().completed">
+      <span class="material-symbols-outlined text-[18px]">target</span>
+      <span>Focus</span>
+    </button>
+  </div>
+</div>

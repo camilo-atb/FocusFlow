@@ -1,0 +1,7 @@
+:host {
+  display: block;
+}
+
+.task-row {
+  box-shadow: 0 1px 0 rgba(15, 23, 42, 0.02);
+}

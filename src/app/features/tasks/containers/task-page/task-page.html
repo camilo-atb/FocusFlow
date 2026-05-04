@@ -1,0 +1,138 @@
+<app-navbar (openFocusSelector)="openFocusSelector()" />
+
+<div class="flex w-full">
+  <app-sidebar (openFocusSelector)="openFocusSelector()" />
+
+  <div class="hidden lg:block w-64 shrink-0"></div>
+
+  <main class="flex-1 w-full">
+    <div class="max-w-3xl mx-auto px-6 py-8">
+      @if (!taskStore.hasTasks() && !isCreating) {
+        <app-empty-state (seeTemplates)="openTemplates()" (isCreatingTask)="onStartCreatingTask($event)" />
+      }
+
+      @if (showTemplatesModal()) {
+        <app-template-modal
+          (close)="closeTemplates()"
+          (selectTemplate)="onTemplateSelected($event)"
+        />
+      }
+
+      @if (taskStore.hasTasks() || isCreating) {
+        <header class="mb-10">
+          <h1 class="font-h1 text-h1 text-on-surface mb-2">My Focus List</h1>
+          <p class="font-body-md text-body-md text-slate-500">Align your tasks with your current vitality levels.</p>
+        </header>
+
+        <section class="bg-white p-4 md:p-6 rounded-xl shadow-sm border border-slate-100 mb-8">
+          <div class="mb-4">
+            <input [value]="newTaskTitle" (input)="newTaskTitle = $event.target.value" class="w-full bg-slate-50 border-none rounded-lg px-3 md:px-4 py-2 md:py-3 text-sm md:text-base focus:ring-2 focus:ring-primary focus:bg-white transition-all placeholder:text-slate-400" placeholder="What needs focus?" type="text"/>
+          </div>
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 md:gap-4">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
+              <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+                <span class="font-label-sm text-label-sm text-slate-400 text-xs md:text-sm">ENERGY</span>
+
+                <div class="flex gap-1 overflow-x-auto sm:overflow-visible">
+                  <button (click)="selectedEnergy = 'LOW'" [class.bg-tertiary-fixed-dim]="selectedEnergy === 'LOW'" [class.border-tertiary]="selectedEnergy === 'LOW'" [class.text-tertiary]="selectedEnergy === 'LOW'" [class.bg-slate-100]="selectedEnergy !== 'LOW'" [class.border-slate-300]="selectedEnergy !== 'LOW'" [class.text-slate-500]="selectedEnergy !== 'LOW'" class="px-2 sm:px-3 py-1 rounded-full text-[9px] sm:text-[10px] font-bold border cursor-pointer transition-colors whitespace-nowrap shrink-0">LOW</button>
+                  <button (click)="selectedEnergy = 'MED'" [class.bg-warning-fixed]="selectedEnergy === 'MED'" [class.border-warning]="selectedEnergy === 'MED'" [class.text-warning]="selectedEnergy === 'MED'" [class.bg-slate-100]="selectedEnergy !== 'MED'" [class.border-slate-300]="selectedEnergy !== 'MED'" [class.text-slate-500]="selectedEnergy !== 'MED'" class="px-2 sm:px-3 py-1 rounded-full text-[9px] sm:text-[10px] font-bold border cursor-pointer transition-colors whitespace-nowrap shrink-0">MED</button>
+                  <button (click)="selectedEnergy = 'HIGH'" [class.bg-secondary-fixed-dim]="selectedEnergy === 'HIGH'" [class.border-secondary]="selectedEnergy === 'HIGH'" [class.text-secondary]="selectedEnergy === 'HIGH'" [class.bg-slate-100]="selectedEnergy !== 'HIGH'" [class.border-slate-300]="selectedEnergy !== 'HIGH'" [class.text-slate-500]="selectedEnergy !== 'HIGH'" class="px-2 sm:px-3 py-1 rounded-full text-[9px] sm:text-[10px] font-bold border cursor-pointer transition-colors whitespace-nowrap shrink-0">HIGH</button>
+                </div>
+
+              </div>
+              <div class="hidden sm:block h-4 w-px bg-slate-200"></div>
+              <div class="flex items-center gap-2">
+                <span class="font-label-sm text-label-sm text-slate-400 text-xs md:text-sm">TIME</span>
+                <select #timeSelect class="bg-transparent border-none font-label-md text-label-md text-on-surface focus:ring-0 p-0 pr-6 text-sm" (change)="selectedTime = +timeSelect.value">
+                  <option value="15">15m</option>
+                  <option value="30">30m</option>
+                  <option value="60">60m</option>
+                </select>
+              </div>
+            </div>
+            <button (click)="onCreateTask()" class="cursor-pointer bg-primary px-4 md:px-6 py-2 rounded-lg text-white font-semibold text-sm hover:opacity-90 transition-opacity w-full sm:w-auto md:whitespace-nowrap">Add Task</button>
+          </div>
+        </section>
+
+        <section class="flex flex-col gap-3 md:flex-row md:items-center md:justify-between md:gap-4 mb-6 w-full">
+          <div class="flex bg-slate-100 p-1 rounded-lg overflow-x-auto">
+            <button (click)="taskStore.filter.set('ALL')" [class.bg-white]="taskStore.filter() === 'ALL'" [class.shadow-sm]="taskStore.filter() === 'ALL'" [class.text-on-surface]="taskStore.filter() === 'ALL'" [class.text-slate-500]="taskStore.filter() !== 'ALL'" class="cursor-pointer px-3 md:px-4 py-1.5 rounded-md text-xs md:text-sm font-medium transition-colors whitespace-nowrap">All</button>
+            <button (click)="taskStore.filter.set('PENDING')" [class.bg-white]="taskStore.filter() === 'PENDING'" [class.shadow-sm]="taskStore.filter() === 'PENDING'" [class.text-on-surface]="taskStore.filter() === 'PENDING'" [class.text-slate-500]="taskStore.filter() !== 'PENDING'" class="cursor-pointer px-3 md:px-4 py-1.5 rounded-md text-xs md:text-sm font-medium transition-colors whitespace-nowrap">Pending</button>
+            <button (click)="taskStore.filter.set('COMPLETED')" [class.bg-white]="taskStore.filter() === 'COMPLETED'" [class.shadow-sm]="taskStore.filter() === 'COMPLETED'" [class.text-on-surface]="taskStore.filter() === 'COMPLETED'" [class.text-slate-500]="taskStore.filter() !== 'COMPLETED'" class="cursor-pointer px-3 md:px-4 py-1.5 rounded-md text-xs md:text-sm font-medium transition-colors whitespace-nowrap">Completed</button>
+          </div>
+          <div class="flex gap-2 overflow-x-auto md:overflow-visible">
+            <button (click)="taskStore.energyFilter.set('ALL')" [class.bg-white]="taskStore.energyFilter() === 'ALL'" [class.shadow-sm]="taskStore.energyFilter() === 'ALL'" [class.text-on-surface]="taskStore.energyFilter() === 'ALL'" [class.text-slate-500]="taskStore.energyFilter() !== 'ALL'" class="cursor-pointer px-3 md:px-4 py-1.5 rounded-md text-xs md:text-sm font-medium transition-colors whitespace-nowrap">All</button>
+            <button (click)="taskStore.energyFilter.set('LOW')" [class.bg-tertiary-fixed-dim]="taskStore.energyFilter() === 'LOW'" [class.border]="taskStore.energyFilter() === 'LOW'" [class.border-tertiary]="taskStore.energyFilter() === 'LOW'" [class.text-tertiary]="taskStore.energyFilter() === 'LOW'" [class.bg-slate-100]="taskStore.energyFilter() !== 'LOW'" [class.text-slate-500]="taskStore.energyFilter() !== 'LOW'" class="cursor-pointer px-3 md:px-4 py-1.5 rounded-md text-xs md:text-sm font-medium transition-colors whitespace-nowrap">Low</button>
+            <button (click)="taskStore.energyFilter.set('MED')" [class.bg-warning-fixed]="taskStore.energyFilter() === 'MED'" [class.border]="taskStore.energyFilter() === 'MED'" [class.border-warning]="taskStore.energyFilter() === 'MED'" [class.text-warning]="taskStore.energyFilter() === 'MED'" [class.bg-slate-100]="taskStore.energyFilter() !== 'MED'" [class.text-slate-500]="taskStore.energyFilter() !== 'MED'" class="cursor-pointer px-3 md:px-4 py-1.5 rounded-md text-xs md:text-sm font-medium transition-colors whitespace-nowrap">Med</button>
+            <button (click)="taskStore.energyFilter.set('HIGH')" [class.bg-secondary-fixed-dim]="taskStore.energyFilter() === 'HIGH'" [class.border]="taskStore.energyFilter() === 'HIGH'" [class.border-secondary]="taskStore.energyFilter() === 'HIGH'" [class.text-secondary]="taskStore.energyFilter() === 'HIGH'" [class.bg-slate-100]="taskStore.energyFilter() !== 'HIGH'" [class.text-slate-500]="taskStore.energyFilter() !== 'HIGH'" class="cursor-pointer px-3 md:px-4 py-1.5 rounded-md text-xs md:text-sm font-medium transition-colors whitespace-nowrap">High</button>
+          </div>
+        </section>
+
+        <app-task-list (focusTask)="onFocusTask($event)" [tasks]="taskStore.filteredTasks()" (toggleTask)="onToggleTask($event)" (deleteTask)="onDeleteTask($event)" />
+      }
+    </div>
+  </main>
+</div>
+
+@if (showFocusSelectorModal()) {
+  <app-focus-selector-modal
+    [tasks]="taskStore.tasks$()"
+    (close)="closeFocusSelectorModal()"
+    (startFocusSession)="startFocusSession($event)" />
+}
+
+@if (showFocusBlockedModal()) {
+  <div class="fixed inset-0 z-50 flex items-center justify-center px-4">
+    <button
+      class="absolute inset-0 bg-slate-950/50 backdrop-blur-[2px]"
+      (click)="closeFocusBlockedModal()"
+      aria-label="Cerrar modal">
+    </button>
+
+    <div class="relative z-10 w-full max-w-md rounded-3xl bg-white p-6 shadow-2xl border border-slate-100">
+      <div class="flex items-start gap-4">
+        <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+          <span class="material-symbols-outlined">lock</span>
+        </div>
+        <div class="flex-1">
+          <h2 class="font-h2 text-h2 text-on-surface">Focus bloqueado</h2>
+          <p class="mt-2 font-body-md text-body-md text-slate-500">
+            Solo puedes ingresar a modo focus en tareas no completadas.
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-6 flex justify-end gap-3">
+        <button
+          class="cursor-pointer rounded-xl border border-slate-200 px-4 py-2 font-medium text-slate-600 hover:bg-slate-50 transition-colors"
+          (click)="closeFocusBlockedModal()">
+          Entendido
+        </button>
+      </div>
+    </div>
+  </div>
+}
+
+<!--
+Flujo completo:
+- Usuario hace click
+- EmptyState emite evento
+- TaskPage lo recibe
+- TaskPage decide qué hacer
+-->
+
+<!--
+Usuario click
+  ↓
+EmptyState (emite evento)
+  ↓
+TaskPage (recibe evento)
+  ↓
+Store.addTask()
+  ↓
+Signal cambia
+  ↓
+Computed cambia
+  ↓
+Angular re-renderiza
+-->

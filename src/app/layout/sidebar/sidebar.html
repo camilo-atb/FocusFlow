@@ -1,0 +1,44 @@
+<aside class="hidden lg:flex flex-col fixed left-0 top-16 h-[calc(100vh-64px)] w-64 p-4 bg-white border-r border-slate-200 shadow-sm transition-all duration-200 ease-in-out">
+  <div class="flex items-center gap-3 px-2 mb-8">
+    <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-primary-container text-white">
+      <span class="material-symbols-outlined" data-icon="bolt" data-weight="fill" style="font-variation-settings: 'FILL' 1;">bolt</span>
+    </div>
+    <div>
+      <h3 class="font-inter text-sm font-bold text-slate-900 leading-tight">FocusFlow</h3>
+      <p class="font-inter text-[11px] text-slate-500">Manage your energy</p>
+    </div>
+  </div>
+  <nav class="space-y-1 flex-1">
+    <a
+      routerLink="/tasks"
+      routerLinkActive="text-indigo-600 font-bold bg-indigo-50"
+      [routerLinkActiveOptions]="{ exact: true }"
+      class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:bg-slate-50 rounded-lg transition-all font-inter text-sm">
+      <span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+      Dashboard
+    </a>
+
+    <button type="button" (click)="openFocusSelector.emit()" class="w-full flex items-center gap-3 px-3 py-2 text-slate-500 hover:bg-slate-50 rounded-lg transition-all font-inter text-sm cursor-pointer text-left">
+      <span class="material-symbols-outlined" data-icon="bolt">bolt</span>
+      Energy Plan
+    </button>
+
+    <!-- <a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:bg-slate-50 rounded-lg transition-all font-inter text-sm" href="#">
+      <span class="material-symbols-outlined" data-icon="format_list_bulleted">format_list_bulleted</span>
+      Project List
+    </a> -->
+
+    <a
+      routerLink="/archive"
+      routerLinkActive="text-indigo-600 font-bold bg-indigo-50"
+      class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:bg-slate-50 rounded-lg transition-all font-inter text-sm">
+      <span class="material-symbols-outlined" data-icon="delete">delete</span>
+      Recycle Bin
+    </a>
+  </nav>
+
+  <!-- <button class="mt-auto w-full rounded-xl bg-primary py-3 font-semibold text-on-primary flex items-center justify-center gap-2 shadow-lg shadow-primary/20 hover:bg-primary-container transition-all active:scale-[0.98]">
+    <span class="material-symbols-outlined text-[20px]" data-icon="add">add</span>
+    New Task
+  </button> -->
+</aside>

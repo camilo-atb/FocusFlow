@@ -1,0 +1,89 @@
+<app-navbar (openFocusSelector)="openFocusSelector()" />
+
+<div class="flex w-full">
+	<app-sidebar (openFocusSelector)="openFocusSelector()" />
+
+	<div class="hidden lg:block w-64 shrink-0"></div>
+
+	<main class="flex-1 w-full">
+		<div class="max-w-4xl mx-auto px-6 py-8">
+			<header class="mb-8">
+				<h1 class="font-h1 text-h1 text-on-surface mb-2">Recycle Bin</h1>
+				<p class="font-body-md text-body-md text-slate-500">Manage archived tasks. You can restore them or delete them permanently.</p>
+			</header>
+
+			@if (!taskStore.archivedTasks().length) {
+				<section class="flex flex-col items-center justify-center py-16 md:py-20 bg-white rounded-xl border border-slate-100 shadow-sm">
+					<div class="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center text-slate-400 mb-4">
+						<span class="material-symbols-outlined text-[40px]">auto_delete</span>
+					</div>
+					<h2 class="font-h2 text-h2 text-on-surface">Trash is empty</h2>
+					<p class="font-body-md text-body-md text-slate-500 text-center max-w-sm mt-2">
+						Deleted tasks will appear here. You can restore them to your active list at any time.
+					</p>
+					<button
+						class="mt-6 cursor-pointer rounded-xl bg-primary px-5 py-2.5 font-semibold text-white hover:opacity-90 transition-opacity"
+						(click)="router.navigate(['/tasks'])">
+						Return to Dashboard
+					</button>
+				</section>
+			}
+
+			@if (taskStore.archivedTasks().length) {
+				<section class="space-y-3">
+					@for (task of taskStore.archivedTasks(); track task.id) {
+						<article class="group flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-4 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-all">
+							<div class="flex items-center gap-4 min-w-0">
+								<div class="w-8 h-8 shrink-0 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center">
+									<span class="material-symbols-outlined text-[18px]">archive</span>
+								</div>
+								<div class="min-w-0">
+									<h3 class="font-body-lg text-body-lg font-medium text-slate-700 truncate">{{ task.title }}</h3>
+									<div class="flex flex-wrap items-center gap-2 mt-1">
+										@switch (task.energy) {
+											@case ('LOW') {
+												<span class="bg-tertiary-fixed text-on-tertiary-fixed text-[10px] px-2 py-0.5 font-bold rounded-full">GREEN • LOW</span>
+											}
+											@case ('MED') {
+												<span class="bg-warning-fixed text-on-warning-fixed text-[10px] px-2 py-0.5 font-bold rounded-full">YELLOW • MED</span>
+											}
+											@case ('HIGH') {
+												<span class="bg-secondary-fixed text-on-secondary-fixed text-[10px] px-2 py-0.5 font-bold rounded-full">BLUE • HIGH</span>
+											}
+										}
+										<span class="flex items-center gap-1 font-label-sm text-label-sm text-slate-400">
+											<span class="material-symbols-outlined text-[14px]">schedule</span>
+											{{ task.time }}m
+										</span>
+									</div>
+								</div>
+							</div>
+
+							<div class="flex items-center gap-2 self-end md:self-center">
+								<button
+									type="button"
+									class="cursor-pointer rounded-lg px-4 py-2 text-slate-600 hover:bg-slate-100 transition-colors"
+									(click)="restoreTask(task.id)">
+									Restore
+								</button>
+								<button
+									type="button"
+									class="cursor-pointer rounded-lg bg-error px-4 py-2 text-white hover:opacity-90 transition-opacity"
+									(click)="deleteTaskPermanently(task.id)">
+									Delete Permanently
+								</button>
+							</div>
+						</article>
+					}
+				</section>
+			}
+		</div>
+	</main>
+</div>
+
+@if (showFocusSelectorModal()) {
+	<app-focus-selector-modal
+		[tasks]="taskStore.tasks$()"
+		(close)="closeFocusSelectorModal()"
+		(startFocusSession)="startFocusSession($event)" />
+}
