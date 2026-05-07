@@ -5,21 +5,21 @@
     <nav class="hidden md:flex gap-6">
       <a
         routerLink="/tasks"
-        routerLinkActive="text-[var(--color-primary)] border-b-2 border-[var(--color-primary)]"
+        routerLinkActive="text-primary border-b-2 border-primary"
         [routerLinkActiveOptions]="{ exact: true }"
-        class="pb-1 font-inter text-body-md transition-colors text-slate-500 hover:text-[var(--color-primary)]">
+        class="pb-1 font-inter text-body-md transition-colors text-slate-500 hover:text-primary">
         Dashboard
       </a>
-      <button type="button" (click)="openFocusSelector.emit()" class="cursor-pointer text-slate-500 hover:text-[var(--color-primary)] font-inter text-body-md transition-colors">Energy Plan</button>
+      <button type="button" (click)="openFocusSelector.emit()" class="cursor-pointer text-slate-500 hover:text-primary font-inter text-body-md transition-colors">Energy Plan</button>
       <a
         routerLink="/archive"
-        routerLinkActive="text-[var(--color-primary)] border-b-2 border-[var(--color-primary)]"
-        class="pb-1 font-inter text-body-md transition-colors text-slate-500 hover:text-[var(--color-primary)]">
+        routerLinkActive="text-primary border-b-2 border-primary"
+        class="pb-1 font-inter text-body-md transition-colors text-slate-500 hover:text-primary">
         Recycle Bin
       </a>
     </nav>
     <!-- Mobile Menu Button -->
-    <button (click)="toggleMobileMenu()" class="md:hidden ml-auto text-slate-500 hover:text-[var(--color-primary)] transition-colors p-2 -mr-2">
+    <button (click)="toggleMobileMenu()" class="md:hidden ml-auto text-slate-500 hover:text-primary transition-colors p-2 -mr-2">
       <span class="material-symbols-outlined text-[24px]">{{ mobileMenuOpen() ? 'close' : 'menu' }}</span>
     </button>
   </div>
@@ -28,8 +28,8 @@
     <div class="flex items-center gap-2">
       <a
         routerLink="/settings"
-        routerLinkActive="text-[var(--color-primary)]"
-        class="p-2 text-slate-500 hover:text-[var(--color-primary)] transition-colors cursor-pointer active:opacity-70 rounded-full"
+        routerLinkActive="text-primary"
+        class="p-2 text-slate-500 hover:text-primary transition-colors cursor-pointer active:opacity-70 rounded-full"
         aria-label="Open settings">
         <span class="material-symbols-outlined" data-icon="settings">settings</span>
       </a>
@@ -42,10 +42,10 @@
 @if (mobileMenuOpen()) {
   <div class="md:hidden fixed top-16 left-0 right-0 bg-white border-b border-slate-200 shadow-lg z-40 animate-in fade-in slide-in-from-top-2 duration-200">
     <nav class="flex flex-col p-4 gap-2">
-      <a routerLink="/tasks" (click)="closeMobileMenu()" class="px-4 py-3 text-[var(--color-primary)] border-l-4 border-[var(--color-primary)] font-inter text-body-md transition-colors hover:bg-[rgb(var(--color-primary-rgb)/0.08)]">Dashboard</a>
-      <button type="button" (click)="openFocusSelector.emit(); closeMobileMenu()" class="text-left px-4 py-3 text-slate-500 hover:text-[var(--color-primary)] hover:bg-slate-50 font-inter text-body-md transition-colors">Energy Plan</button>
-      <a routerLink="/archive" (click)="closeMobileMenu()" class="px-4 py-3 text-slate-500 hover:text-[var(--color-primary)] hover:bg-slate-50 font-inter text-body-md transition-colors">Recycle Bin</a>
-      <a routerLink="/settings" (click)="closeMobileMenu()" class="px-4 py-3 text-slate-500 hover:text-[var(--color-primary)] hover:bg-slate-50 font-inter text-body-md transition-colors">Settings</a>
+      <a routerLink="/tasks" (click)="closeMobileMenu()" class="px-4 py-3 text-primary border-l-4 border-primary font-inter text-body-md transition-colors hover:bg-[rgb(var(--color-primary-rgb)/0.08)]">Dashboard</a>
+      <button type="button" (click)="openFocusSelector.emit(); closeMobileMenu()" class="text-left px-4 py-3 text-slate-500 hover:text-primary hover:bg-slate-50 font-inter text-body-md transition-colors">Energy Plan</button>
+      <a routerLink="/archive" (click)="closeMobileMenu()" class="px-4 py-3 text-slate-500 hover:text-primary hover:bg-slate-50 font-inter text-body-md transition-colors">Recycle Bin</a>
+      <a routerLink="/settings" (click)="closeMobileMenu()" class="px-4 py-3 text-slate-500 hover:text-primary hover:bg-slate-50 font-inter text-body-md transition-colors">Settings</a>
     </nav>
   </div>
 }

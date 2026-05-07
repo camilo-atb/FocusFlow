@@ -2,7 +2,7 @@
   <div class="mx-auto w-full max-w-5xl">
     <header class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <p class="text-[11px] font-bold uppercase tracking-[0.24em] text-[var(--color-primary)]">Preferences</p>
+        <p class="text-[11px] font-bold uppercase tracking-[0.24em] text-primary">Preferences</p>
         <h1 class="mt-2 font-h1 text-h1 text-on-surface">Settings</h1>
         <p class="mt-2 max-w-2xl font-body-lg text-body-lg text-on-surface-variant">
           Ajusta la experiencia a tu flujo de trabajo y preferencia visual.
@@ -11,7 +11,7 @@
 
       <a
         routerLink="/tasks"
-        class="inline-flex items-center justify-center gap-2 self-start rounded-2xl border border-slate-200 bg-surface-container-lowest px-4 py-2.5 font-medium text-on-surface-variant shadow-sm transition-all hover:border-[var(--color-primary)] hover:bg-[rgb(var(--color-primary-rgb)/0.08)] hover:text-[var(--color-primary)]">
+        class="inline-flex items-center justify-center gap-2 self-start rounded-2xl border border-slate-200 bg-surface-container-lowest px-4 py-2.5 font-medium text-on-surface-variant shadow-sm transition-all hover:border-primary hover:bg-[rgb(var(--color-primary-rgb)/0.08)] hover:text-primary">
         <span class="material-symbols-outlined text-[18px]">arrow_back</span>
         Back to dashboard
       </a>
@@ -21,7 +21,7 @@
       <div class="space-y-6">
         <section class="settings-card">
           <div class="settings-card-header">
-            <span class="material-symbols-outlined text-[var(--color-primary)]">palette</span>
+            <span class="material-symbols-outlined text-primary">palette</span>
             <div>
               <h2 class="font-h3 text-h3 text-on-surface">Appearance</h2>
               <p class="text-sm text-on-surface-variant">Dark mode and your app accent color.</p>
@@ -46,7 +46,7 @@
                       <span class="block text-sm text-on-surface-variant">{{ theme.description }}</span>
                     </span>
                     @if (settingsStore.primaryColor() === theme.value) {
-                      <span class="material-symbols-outlined text-[18px] text-[var(--color-primary)]">check</span>
+                      <span class="material-symbols-outlined text-[18px] text-primary">check</span>
                     }
                   </button>
                 }
@@ -60,7 +60,7 @@
         <div class="settings-preview-gradient"></div>
         <div class="relative z-10 space-y-6 p-6">
           <div>
-            <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-[var(--color-primary)]">Live preview</p>
+            <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-primary">Live preview</p>
             <h2 class="mt-2 font-h2 text-h2 text-on-surface">Current preferences</h2>
             <p class="mt-2 text-sm text-on-surface-variant">These settings are stored and applied to the app shell.</p>
           </div>
@@ -75,7 +75,7 @@
 
           <div class="rounded-3xl border border-white/60 bg-white/70 p-4 shadow-sm backdrop-blur">
             <div class="flex items-center gap-3">
-              <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-[rgb(var(--color-primary-rgb)/0.12)] text-[var(--color-primary)] shadow-sm">
+              <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-[rgb(var(--color-primary-rgb)/0.12)] text-primary shadow-sm">
                 <span class="material-symbols-outlined">check_circle</span>
               </div>
               <div>
