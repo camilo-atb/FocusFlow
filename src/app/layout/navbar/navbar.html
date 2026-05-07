@@ -2,19 +2,19 @@
   <div class="flex items-center gap-4 sm:gap-8 flex-1">
     <span class="text-lg sm:text-xl font-bold text-slate-900 font-inter tracking-tight">FocusFlow</span>
     <!-- Desktop Navigation -->
-    <nav class="hidden md:flex gap-6">
+    <nav class="hidden md:flex items-center gap-6">
       <a
         routerLink="/tasks"
-        routerLinkActive="text-primary border-b-2 border-primary"
+        routerLinkActive="!text-primary !border-primary"
         [routerLinkActiveOptions]="{ exact: true }"
-        class="pb-1 font-inter text-body-md transition-colors text-slate-500 hover:text-primary">
+        class="border-b-2 border-transparent pb-1 font-inter text-body-md transition-colors text-slate-500 hover:text-primary">
         Dashboard
       </a>
-      <button type="button" (click)="openFocusSelector.emit()" class="cursor-pointer text-slate-500 hover:text-primary font-inter text-body-md transition-colors">Energy Plan</button>
+      <button type="button" (click)="openFocusSelector.emit()" class="border-b-2 border-transparent pb-1 cursor-pointer text-slate-500 hover:text-primary font-inter text-body-md transition-colors">Energy Plan</button>
       <a
         routerLink="/archive"
-        routerLinkActive="text-primary border-b-2 border-primary"
-        class="pb-1 font-inter text-body-md transition-colors text-slate-500 hover:text-primary">
+        routerLinkActive="!text-primary !border-primary"
+        class="border-b-2 border-transparent pb-1 font-inter text-body-md transition-colors text-slate-500 hover:text-primary">
         Recycle Bin
       </a>
     </nav>
