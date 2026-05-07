@@ -1,0 +1,104 @@
+:host {
+	display: block;
+}
+
+.settings-card,
+.settings-preview-card {
+	overflow: hidden;
+	border: 1px solid rgba(226, 232, 240, 0.9);
+	border-radius: 1.5rem;
+	background: rgba(255, 255, 255, 0.9);
+	box-shadow: 0 14px 40px rgba(15, 23, 42, 0.06);
+}
+
+
+.settings-card-header {
+	display: flex;
+	align-items: flex-start;
+	gap: 0.75rem;
+	padding: 1.25rem 1.5rem;
+	border-bottom: 1px solid rgba(241, 245, 249, 1);
+}
+
+
+.settings-card-header .material-symbols-outlined {
+	margin-top: 0.15rem;
+	color: var(--color-primary);
+}
+
+
+.theme-option {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	border: 1px solid rgba(226, 232, 240, 0.9);
+	border-radius: 1rem;
+	padding: 0.875rem 1rem;
+	text-align: left;
+	background: rgba(248, 250, 252, 0.9);
+	transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease, background-color 160ms ease;
+	cursor: pointer;
+}
+
+.theme-option:hover {
+	transform: translateY(-1px);
+	box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+}
+
+.theme-option-active {
+	background: white;
+	border-color: rgb(var(--color-primary-rgb) / 0.2);
+	box-shadow: 0 12px 28px rgb(var(--color-primary-rgb) / 0.08);
+}
+
+
+.theme-option-swatch {
+	display: inline-block;
+	height: 2rem;
+	width: 2rem;
+	border-radius: 9999px;
+	flex-shrink: 0;
+	box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.38);
+}
+
+.settings-preview-card {
+	position: relative;
+	min-height: 100%;
+	background: linear-gradient(180deg, rgb(var(--color-primary-rgb) / 0.08), rgba(255, 255, 255, 0.98));
+}
+
+
+.settings-preview-gradient {
+	position: absolute;
+	inset: 0;
+	background:
+		radial-gradient(circle at top right, rgb(var(--color-primary-rgb) / 0.16), transparent 35%),
+		radial-gradient(circle at bottom left, rgb(var(--color-primary-rgb) / 0.12), transparent 32%);
+	opacity: 0.75;
+}
+
+.preview-row {
+	display: flex;
+	justify-content: space-between;
+	gap: 1rem;
+	border-radius: 1rem;
+	background: rgba(255, 255, 255, 0.72);
+	padding: 0.9rem 1rem;
+	font-size: 0.95rem;
+	color: var(--color-on-surface-variant);
+	backdrop-filter: blur(8px);
+}
+
+
+.preview-row strong {
+	color: var(--color-on-surface);
+	font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.theme-option {
+		transition: none;
+	}
+}
+

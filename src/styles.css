@@ -17,6 +17,8 @@
 	--color-surface-variant: #e4e1ed;
 
 	--color-primary: #4648d4;
+	/* Canal RGB para opacidades (índigo por defecto; SettingsStore lo sobrescribe al cambiar tema) */
+	--color-primary-rgb: 70 72 212;
 	--color-primary-container: #6063ee;
 	--color-primary-fixed: #e1e0ff;
 	--color-primary-fixed-dim: #c0c1ff;

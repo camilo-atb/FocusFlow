@@ -1,0 +1,93 @@
+:host {
+	display: block;
+}
+
+.template-modal-shell {
+	animation: template-modal-enter 180ms ease-out;
+}
+
+.template-modal-body {
+	scrollbar-gutter: stable;
+}
+
+.template-template-card {
+	transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease, background-color 180ms ease;
+	box-shadow: 0 1px 0 rgba(15, 23, 42, 0.02);
+}
+
+.template-template-card:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 14px 30px rgba(15, 23, 42, 0.08);
+}
+
+.template-template-card:active {
+	transform: translateY(0) scale(0.99);
+}
+
+.template-template-icon {
+	transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.template-template-card:hover .template-template-icon {
+	transform: scale(1.03);
+}
+
+.template-energy-badge {
+	transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.template-energy-low .template-template-icon {
+	background: rgba(0, 108, 73, 0.14);
+	color: var(--color-tertiary);
+}
+
+.template-energy-low .template-energy-badge {
+	background: var(--color-tertiary-fixed);
+	border-color: rgba(0, 108, 73, 0.18);
+	color: var(--color-tertiary);
+}
+
+.template-energy-med .template-template-icon {
+	background: rgba(245, 158, 11, 0.16);
+	color: var(--color-warning);
+}
+
+.template-energy-med .template-energy-badge {
+	background: var(--color-warning-fixed);
+	border-color: rgba(245, 158, 11, 0.2);
+	color: var(--color-on-warning-fixed);
+}
+
+.template-energy-high .template-template-icon {
+	background: rgba(0, 88, 190, 0.14);
+	color: var(--color-secondary);
+}
+
+.template-energy-high .template-energy-badge {
+	background: var(--color-secondary-fixed);
+	border-color: rgba(0, 88, 190, 0.2);
+	color: var(--color-secondary);
+}
+
+@keyframes template-modal-enter {
+	from {
+		opacity: 0;
+		transform: translateY(12px) scale(0.985);
+	}
+
+	to {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.template-modal-shell,
+	.template-modal-body,
+	.template-template-card,
+	.template-template-icon,
+	.template-energy-badge {
+		animation: none;
+		transition: none;
+	}
+}

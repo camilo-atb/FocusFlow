@@ -20,6 +20,11 @@ export const routes: Routes = [
   {
     path: 'archive',
     component: ArchivePage
+  },
+  {
+    path: 'settings',
+    loadComponent: () =>
+      import('./features/settings/containers/settings-page/settings-page').then(m => m.SettingsPage)
   }
 
 ];

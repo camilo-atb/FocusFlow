@@ -96,6 +96,5 @@ export class TaskPage {
 
   onTemplateSelected(template: any) {
     this.taskStore.addTask(template);
-    // this.closeTemplates();
   }
 }

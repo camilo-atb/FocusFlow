@@ -1,4 +1,4 @@
-import { Injectable, computed, signal } from '@angular/core';
+import { Injectable, computed, signal, effect } from '@angular/core';
 import { Task } from '../../models/task.model';
 
 @Injectable({ providedIn: 'root' })
@@ -9,6 +9,129 @@ export class TaskStore {
   selectedTaskId = signal<string | null>(null);
   focusQueue = signal<string[]>([]);
   currentFocusIndex = signal(0);
+
+  // Para persistencia
+  private STORAGE_KEY = 'tasks';
+  private FILTER_KEY = 'filter';
+  private ENERGY_FILTER_KEY = 'energyFilter';
+  private FOCUS_QUEUE_KEY = 'focusQueue';
+  private SELECTED_TASK_KEY = 'selectedTaskId';
+  private FOCUS_INDEX_KEY = 'focusIndex';
+
+  constructor() {
+    this.loadFromLocalStorage();
+    this.loadFiltersFromLocalStorage();
+    this.loadFocusFromLocalStorage();
+
+    effect(() => {
+      const tasks = this.tasks();
+      localStorage.setItem(this.STORAGE_KEY, JSON.stringify(tasks));
+    });
+
+    this.persistFilters();
+    this.persistFocusState();
+  }
+
+  private loadFromLocalStorage() {
+    try {
+      const data = localStorage.getItem(this.STORAGE_KEY);
+
+      if (data) {
+        const parsed = JSON.parse(data);
+        this.tasks.set(parsed);
+      }
+    } catch (error) {
+      console.error('Error loading tasks from localStorage', error);
+      this.tasks.set([]);
+    }
+  }
+
+  private loadFiltersFromLocalStorage() {
+    const savedFilter = localStorage.getItem(this.FILTER_KEY);
+    const savedEnergyFilter = localStorage.getItem(this.ENERGY_FILTER_KEY);
+
+    if (savedFilter === 'ALL' || savedFilter === 'PENDING' || savedFilter === 'COMPLETED') {
+      this.filter.set(savedFilter);
+    }
+
+    if (savedEnergyFilter === 'ALL' || savedEnergyFilter === 'LOW' || savedEnergyFilter === 'MED' || savedEnergyFilter === 'HIGH') {
+      this.energyFilter.set(savedEnergyFilter);
+    }
+  }
+
+  private persistFilters() {
+    effect(() => {
+      localStorage.setItem(this.FILTER_KEY, this.filter());
+    });
+
+    effect(() => {
+      localStorage.setItem(this.ENERGY_FILTER_KEY, this.energyFilter());
+    });
+  }
+
+  private loadFocusFromLocalStorage() {
+    try {
+      const queueData = localStorage.getItem(this.FOCUS_QUEUE_KEY);
+
+      if (queueData) {
+        const parsedQueue: string[] = JSON.parse(queueData);
+
+        const validQueue = parsedQueue.filter(id =>
+          this.tasks().some(task => task.id === id && !task.completed)
+        );
+
+        this.focusQueue.set(validQueue);
+      }
+
+      const selectedData = localStorage.getItem(this.SELECTED_TASK_KEY);
+      if (selectedData && this.focusQueue().includes(selectedData)) {
+        this.selectedTaskId.set(selectedData);
+      } else {
+        this.selectedTaskId.set(this.focusQueue()[0] ?? null);
+      }
+
+      const indexData = localStorage.getItem(this.FOCUS_INDEX_KEY);
+      if (indexData) {
+        const index = Number(indexData);
+        this.currentFocusIndex.set(
+          index >= 0 && index < this.focusQueue().length ? index : 0
+        );
+      }
+
+    } catch (error) {
+      console.error('Error loading focus state', error);
+      this.focusQueue.set([]);
+      this.selectedTaskId.set(null);
+      this.currentFocusIndex.set(0);
+    }
+  }
+
+  private persistFocusState() {
+    effect(() => {
+      localStorage.setItem(
+        this.FOCUS_QUEUE_KEY,
+        JSON.stringify(this.focusQueue())
+      );
+    });
+
+    effect(() => {
+      const selected = this.selectedTaskId();
+      if (selected) {
+        localStorage.setItem(this.SELECTED_TASK_KEY, selected);
+      } else {
+        localStorage.removeItem(this.SELECTED_TASK_KEY);
+      }
+    });
+
+    effect(() => {
+      localStorage.setItem(
+        this.FOCUS_INDEX_KEY,
+        this.currentFocusIndex().toString()
+      );
+    });
+  }
+
+  // -------
 
   // lectura pública: tareas activas (no archivadas)
   tasks$ = computed(() => this.tasks().filter(task => !task.archived));

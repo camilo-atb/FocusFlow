@@ -11,7 +11,7 @@
   <nav class="space-y-1 flex-1">
     <a
       routerLink="/tasks"
-      routerLinkActive="text-indigo-600 font-bold bg-indigo-50"
+      routerLinkActive="text-[var(--color-primary)] font-bold bg-[rgb(var(--color-primary-rgb)/0.08)]"
       [routerLinkActiveOptions]="{ exact: true }"
       class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:bg-slate-50 rounded-lg transition-all font-inter text-sm">
       <span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
@@ -30,7 +30,7 @@
 
     <a
       routerLink="/archive"
-      routerLinkActive="text-indigo-600 font-bold bg-indigo-50"
+      routerLinkActive="text-[var(--color-primary)] font-bold bg-[rgb(var(--color-primary-rgb)/0.08)]"
       class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:bg-slate-50 rounded-lg transition-all font-inter text-sm">
       <span class="material-symbols-outlined" data-icon="delete">delete</span>
       Recycle Bin
